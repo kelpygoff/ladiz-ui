@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Flow (Ladiz UI)"
+  short_description: "Pintasan ke alur desain Ladiz UI"
+  default_prompt: "Gunakan $ui-flow untuk merapikan tampilan dan interaksi layar ini, lalu verifikasi hasilnya."
