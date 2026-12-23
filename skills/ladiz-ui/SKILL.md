@@ -5,12 +5,36 @@ description: "Desain, implementasi, perbaikan, dan audit UI/UX aplikasi atau web
 
 # Ladiz UI
 
-Jalankan alur ini sekali untuk tugas yang diminta. Sebutkan Ladiz UI secara singkat saat mulai. Untuk saran atau audit saja, berikan temuan tanpa mengubah berkas. Bila belum ada tugas atau target yang jelas dari percakapan, tanyakan layar dan hasil yang diinginkan.
+Jalankan alur ini sekali per permintaan. Sebutkan Ladiz UI saat mulai. Ikuti lingkup pengguna. Untuk saran atau audit saja, laporkan temuan tanpa mengubah berkas proyek. Jika layar dan tujuan belum jelas dari konteks, tanyakan keduanya.
 
-Baca dan terapkan `SKILL.md` tiap skill di bawah ketika mencapai tahapnya. Gunakan lokasi yang terdaftar di Codex atau `~/.agents/skills/<nama-skill>/SKILL.md`. Hormati batasan pengguna, platform, dan konvensi proyek. Jika ada skill yang tidak tersedia, sebutkan dan lanjutkan bagian yang bisa dikerjakan.
+Kelima modul berada di dalam paket ini. Baca panduan yang ditautkan pada setiap tahap. Gunakan salinan di sini sekalipun ada skill bernama sama di komputer. Jangan mencari, memasang, atau memanggil skill lain untuk menjalankan alur ini. Gunakan panduan sebagai bahan untuk satu hasil yang terpadu. Batasan pengguna dan proyek berlaku untuk seluruh tahap.
 
-1. **UI UX Pro Max** (`ui-ux-pro-max`). Kenali tujuan layar, platform, tema, dan komponen yang ada. Pakai `scripts/search.py` dari folder skill tersebut. Pilih `--design-system` untuk arah desain baru, `--domain` untuk masalah spesifik, dan `--stack flutter` untuk implementasi Flutter. Pertahankan tema proyek kecuali pengguna meminta perubahan. Hindari menyimpan sistem desain kedua secara otomatis.
-2. **Impeccable** (`impeccable`). Gunakan rekomendasi yang cocok untuk merancang, merapikan, atau mengaudit layar. Perhatikan hierarki, keterbacaan, aksesibilitas, tata letak adaptif, dan keadaan memuat, kosong, atau gagal yang relevan.
-3. **Emil Kowalski** (`emil-design-eng`). Jika pengguna memanggil `$ladiz-ui` atau `$ui-flow` secara eksplisit, sertakan tinjauan interaksi kecuali diminta melewatinya. Dalam mode otomatis, pakai untuk tugas yang melibatkan interaksi, gestur, animasi, atau transisi. Tambahkan gerakan hanya bila membantu tugas pengguna. Hormati preferensi pengurangan gerakan. Terapkan prinsip Emil dengan API platform proyek, misalnya widget Flutter dan Dart.
-4. **Ponytail** (`ponytail`). Saat menulis atau meninjau kode, gunakan perubahan terkecil yang memenuhi tujuan. Terapkan sejak sebelum edit pertama dan gunakan kembali komponen proyek.
-5. **Verification Before Completion** (`verification-before-completion`). Periksa hasil sesuai lingkup dan aturan proyek. Tinjau hasil render di ukuran layar relevan jika tersedia. Bedakan bukti dari analisis kode, uji interaksi, dan pemeriksaan visual. Laporkan hasil dan bagian yang belum bisa diperiksa.
+Semua tautan di bawah relatif terhadap direktori berkas ini. Di dalam setiap modul, acuan ke folder skill, skrip, panduan, dan perintah merujuk pada direktori yang memuat `GUIDE.md` modul itu. Pertahankan direktori kerja di proyek pengguna. Gunakan jalur absolut yang diapit tanda kutip untuk menjalankan skrip modul.
+
+## 1. Tentukan arah desain
+
+Baca [UI UX Pro Max](modules/ui-ux-pro-max/GUIDE.md). Kenali tujuan pengguna, platform, tema, dan komponen proyek. Gunakan Python 3 untuk menjalankan [pencarian lokal](modules/ui-ux-pro-max/scripts/search.py). Pilih `--design-system` untuk arah desain baru, `--domain` untuk masalah spesifik, dan `--stack flutter` untuk implementasi Flutter. Contoh pencarian dari PowerShell, dengan `$root` berisi direktori Ladiz UI:
+
+```powershell
+python -B -X utf8 "$root/modules/ui-ux-pro-max/scripts/search.py" "responsive layout constraints" --stack flutter
+```
+
+Pertahankan sistem desain yang sudah ada kecuali diminta menggantinya. Jangan menyimpan sistem kedua secara otomatis. Tanpa Python, baca panduan dan data relevan langsung di `modules/ui-ux-pro-max/data/`. Sebutkan bila pencarian tidak berjalan.
+
+## 2. Rancang atau audit antarmuka
+
+Baca [Impeccable](modules/impeccable/GUIDE.md). Gunakan panduan sesuai jenis pekerjaan. Periksa hierarki, keterbacaan, aksesibilitas, tata letak adaptif, dan kondisi memuat, kosong, atau gagal yang relevan.
+
+Untuk perintah Impeccable, `<skill-base-dir>` berarti folder `modules/impeccable` di dalam Ladiz UI. Gunakan peluncur lokal `scripts/impeccable.cmd` di Windows atau `sh` dengan `scripts/impeccable` di macOS/Linux. Petunjuk jalur global yang dicetak alat juga merujuk ke modul ini. Bila mesin tidak tersedia, gunakan panduan lokal dan jelaskan batas pemeriksaan. Untuk Flutter, periksa sumber dan hasil render aplikasi di platform sasaran.
+
+## 3. Tinjau interaksi
+
+Baca [panduan Emil Kowalski](modules/emil-design-eng/GUIDE.md) saat pengguna menyebut `$ladiz-ui` atau `$ui-flow`, kecuali tahap ini dilewati atas permintaan pengguna. Dalam mode otomatis, gunakan untuk interaksi, gestur, animasi, atau transisi. Pastikan tindakan memberi umpan balik yang jelas. Tambahkan gerakan hanya bila membantu. Hormati preferensi pengurangan gerakan dan gunakan API platform proyek. Untuk Flutter, terapkan prinsipnya dengan widget dan Dart.
+
+## 4. Terapkan perubahan secukupnya
+
+Baca [Ponytail](modules/ponytail/GUIDE.md) sebelum edit pertama atau saat meninjau kode. Gunakan kembali komponen yang ada dan pertahankan perilaku di luar cakupan. Berlakukan arahan modul ini hanya selama tugas Ladiz UI.
+
+## 5. Periksa hasil
+
+Baca [Verification Before Completion](modules/verification-before-completion/GUIDE.md). Periksa perubahan sesuai lingkup dan aturan proyek. Bandingkan hasil render di ukuran layar yang relevan jika tersedia. Laporkan bukti analisis kode, uji interaksi, dan pemeriksaan visual secara terpisah jika dilakukan. Sebutkan apa yang belum dapat diverifikasi.

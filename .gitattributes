@@ -1,0 +1,4 @@
+# Preserve the upstream data, engine manifests, and launcher line endings.
+skills/ladiz-ui/modules/** -text linguist-vendored
+skills/ladiz-ui/modules/impeccable/scripts/impeccable.cmd text eol=crlf
+skills/ladiz-ui/modules/impeccable/scripts/impeccable text eol=lf

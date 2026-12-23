@@ -1,4 +1,4 @@
 interface:
   display_name: "Ladiz UI"
-  short_description: "Desain, implementasi, dan verifikasi UI/UX"
+  short_description: "Lima tahap desain dan verifikasi dalam satu skill"
   default_prompt: "Gunakan $ladiz-ui untuk merapikan tampilan dan interaksi layar ini, lalu verifikasi hasilnya."
